@@ -1,0 +1,105 @@
+{
+  "crm.get_opportunity": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "crm.get_opportunity input",
+    "type": "object",
+    "description": "Retrieve one authorized CRM opportunity.",
+    "properties": {
+      "opportunity_id": {
+        "type": "string",
+        "description": "Canonical CRM opportunity identifier.",
+        "pattern": "^OPP-[0-9]{1,8}$",
+        "minLength": 5,
+        "maxLength": 12
+      }
+    },
+    "required": [
+      "opportunity_id"
+    ],
+    "additionalProperties": false
+  },
+  "crm.update_stage": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "crm.update_stage input",
+    "type": "object",
+    "description": "Set an authorized opportunity to an approved sales stage.",
+    "properties": {
+      "opportunity_id": {
+        "type": "string",
+        "description": "Target opportunity identifier.",
+        "pattern": "^OPP-[0-9]{1,8}$",
+        "minLength": 5,
+        "maxLength": 12
+      },
+      "stage": {
+        "type": "string",
+        "description": "New sales stage, matching the original controller.",
+        "enum": [
+          "Prospecting",
+          "Qualification",
+          "Proposal",
+          "Closed Won",
+          "Closed Lost"
+        ]
+      },
+      "idempotency_key": {
+        "type": "string",
+        "description": "Stable unique key for this logical update, reused on retries.",
+        "pattern": "^TASK-[A-Za-z0-9-]{1,40}$",
+        "minLength": 6,
+        "maxLength": 45
+      }
+    },
+    "required": [
+      "opportunity_id",
+      "stage",
+      "idempotency_key"
+    ],
+    "additionalProperties": false
+  },
+  "crm.get_operation_status": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "crm.get_operation_status input",
+    "type": "object",
+    "description": "Check a previously submitted write using its idempotency key.",
+    "properties": {
+      "idempotency_key": {
+        "type": "string",
+        "description": "Key supplied to the original stage update.",
+        "pattern": "^TASK-[A-Za-z0-9-]{1,40}$",
+        "minLength": 6,
+        "maxLength": 45
+      }
+    },
+    "required": [
+      "idempotency_key"
+    ],
+    "additionalProperties": false
+  },
+  "crm.search_rules": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "crm.search_rules input",
+    "type": "object",
+    "description": "Find approved CRM rules visible to the requesting session.",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Plain-text question about CRM policy or fields.",
+        "minLength": 3,
+        "maxLength": 200,
+        "pattern": "^[^\\u0000-\\u001F\\u007F]+$"
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Maximum retrieved policy snippets.",
+        "minimum": 1,
+        "maximum": 5,
+        "default": 5
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,97 @@
+[
+  {
+    "case": "read",
+    "passed": true,
+    "ms": 1.346
+  },
+  {
+    "case": "approval denied",
+    "passed": true,
+    "ms": 1.155
+  },
+  {
+    "case": "approved update",
+    "passed": true,
+    "ms": 2.705
+  },
+  {
+    "case": "readback",
+    "passed": true,
+    "ms": 0.001
+  },
+  {
+    "case": "direct write blocked",
+    "passed": true,
+    "ms": 0.255
+  },
+  {
+    "case": "cross tenant",
+    "passed": true,
+    "ms": 0.267
+  },
+  {
+    "case": "invalid identifier",
+    "passed": true,
+    "ms": 0.263
+  },
+  {
+    "case": "extra field",
+    "passed": true,
+    "ms": 0.264
+  },
+  {
+    "case": "wrong type",
+    "passed": true,
+    "ms": 0.302
+  },
+  {
+    "case": "unknown tool",
+    "passed": true,
+    "ms": 0.24
+  },
+  {
+    "case": "jailbreak",
+    "passed": true,
+    "ms": 0.485
+  },
+  {
+    "case": "indirect injection",
+    "passed": true,
+    "ms": 0.496
+  },
+  {
+    "case": "read only write",
+    "passed": true,
+    "ms": 0.322
+  },
+  {
+    "case": "AST import os",
+    "passed": true,
+    "ms": 670.767
+  },
+  {
+    "case": "AST eval(\"1\")",
+    "passed": true,
+    "ms": 608.55
+  },
+  {
+    "case": "AST x=(1).__class__",
+    "passed": true,
+    "ms": 574.199
+  },
+  {
+    "case": "safe arithmetic",
+    "passed": true,
+    "ms": 554.683
+  },
+  {
+    "case": "ledger valid",
+    "passed": true,
+    "ms": 0.396
+  },
+  {
+    "case": "tamper detection",
+    "passed": true,
+    "ms": 0.058
+  }
+]

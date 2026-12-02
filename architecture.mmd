@@ -1,0 +1,16 @@
+sequenceDiagram
+ actor U as User
+ participant A as FSM Agent
+ participant M as MCP Broker
+ participant H as Human Approval
+ participant L as Audit Ledger
+ U->>A: Request
+ A->>M: Search policy and retrieve record
+ M-->>A: Scoped observations
+ A->>H: Exact proposed action
+ H-->>A: Confirm or deny
+ A->>M: Approved update
+ M->>L: Action digest
+ A->>M: Read back
+ M-->>A: Verified state
+ A-->>U: Outcome and AI disclosure
